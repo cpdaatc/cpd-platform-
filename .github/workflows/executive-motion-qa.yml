@@ -1,0 +1,22 @@
+name: Executive UI QA
+on:
+  pull_request:
+  push:
+    branches: ['executive-ui-motion-*']
+permissions:
+  contents: read
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --prefix /tmp/cpd-qa playwright@1.58.2
+          /tmp/cpd-qa/node_modules/.bin/playwright install --with-deps chromium
+      - name: Verify themes, locale, mobile, reduced motion and role navigation
+        run: NODE_PATH=/tmp/cpd-qa/node_modules node tests/executive-motion-test.cjs
