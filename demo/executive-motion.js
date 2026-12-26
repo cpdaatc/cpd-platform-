@@ -67,8 +67,38 @@ if(committee){
     const el=document.querySelector(selector); if(el)el.append(createTheme());
   }
 }
+// Cross-navigation between the two independent components of the same public demo.
+const projectLinks=[];
+function addProjectLink(parent, target, labels){
+  if(!parent)return;
+  const link=document.createElement('a');
+  link.className='btn secondary exec-project-link';
+  link.href=target;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.dataset.cpdCompanion='true';
+  parent.append(link);
+  projectLinks.push({link,labels});
+}
+if(committee){
+  addProjectLink(document.querySelector('#cover .cta-row'),
+    'https://cpdaatc.github.io/cpd-platform-/v4.html?release=20261226-2',
+    ['المنصة التشغيلية | CPD Platform','Open the CPD Platform']);
+}else{
+  const framework='https://cpdaatc.github.io/cpd-committees-governance/?lang=ar&release=20261226-2';
+  const labels=['إطار حوكمة اللجان','CPD Committees Governance Framework'];
+  addProjectLink(document.querySelector('.login-story'),framework,labels);
+  addProjectLink(document.querySelector('.top-actions'),framework,labels);
+}
+function syncProjectLinks(){
+  for(const {link,labels} of projectLinks){
+    link.textContent=t(labels);
+    link.setAttribute('aria-label',t(labels)+(ar()?' (يفتح في تبويب جديد)':' (opens in a new tab)'));
+  }
+}
 sync();
-new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang']});
+syncProjectLinks();
+new MutationObserver(()=>{sync();syncProjectLinks()}).observe(root,{attributes:true,attributeFilter:['lang']});
 const bar = document.querySelector('.reading-progress span') || (()=>{const p=document.createElement('div');p.className='reading-progress';p.setAttribute('aria-hidden','true');const s=document.createElement('span');p.append(s);document.body.prepend(p);return s;})();
 let raf=0;
 function progress(){raf=0;const max=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.max(0,Math.min(1,scrollY/max)):0)+')';}

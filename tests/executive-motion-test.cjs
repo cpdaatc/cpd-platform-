@@ -26,6 +26,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           for(const lang of committee?['ar','en']:['ar']){
             if(committee&&await p.locator('html').getAttribute('lang')!==lang)await p.locator('.exec-language').click();
             assert.equal(await p.locator('html').getAttribute('lang'),lang);assert.equal(await p.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');
+            const companion=p.locator('[data-cpd-companion]:visible');
+            assert.equal(await companion.count(),1);
+            const href=await companion.getAttribute('href');
+            assert.equal(href,committee?'https://cpdaatc.github.io/cpd-platform-/v4.html?release=20261226-2':'https://cpdaatc.github.io/cpd-committees-governance/?lang=ar&release=20261226-2');
+            assert.equal(await companion.getAttribute('target'),'_blank');
+            assert((await companion.getAttribute('rel')).includes('noopener'));
+            assert.equal(await companion.innerText(),committee?(lang==='ar'?'المنصة التشغيلية | CPD Platform':'Open the CPD Platform'):'إطار حوكمة اللجان');
             const w=await p.evaluate(()=>({view:innerWidth,doc:document.documentElement.scrollWidth}));
             assert(w.doc<=w.view+1,'horizontal overflow '+JSON.stringify(w));
           }
@@ -39,6 +46,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
           for(const role of ['ORGANIZATION_SYSTEM_ADMIN','AUDITOR','MANAGEMENT_VIEWER']){
             await p.locator('#role').selectOption(role);await p.locator('#loginForm button[type=submit]').click();
             await p.locator('#app:not(.hidden)').waitFor();
+            assert.equal(await p.locator('.top-actions [data-cpd-companion]:visible').count(),1);
             const nav=await p.locator('.nav [data-page]:visible').evaluateAll(a=>a.map(e=>e.dataset.page));
             for(const id of nav){await p.locator('.nav [data-page="'+id+'"]').click();assert(await p.locator('#'+id+'.page').isVisible(),id)}
             if(role!=='ORGANIZATION_SYSTEM_ADMIN')assert.equal(await p.locator('[data-mutate]:not(:disabled)').count(),0);
