@@ -86,7 +86,7 @@
     all('.nav [data-page]').forEach((button) => button.classList.toggle('active', button === navButton));
     all('.page').forEach((page) => page.classList.toggle('active', page.id === pageId));
     byId('pageTitle').textContent = navButton.dataset.title;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   function applyPermissions(roleCode) {
@@ -214,7 +214,7 @@
       if (sheet !== target) sheet.classList.remove('preview');
     });
     target.classList.toggle('preview');
-    if (target.classList.contains('preview')) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target.classList.contains('preview')) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
   function calculateHtvi() {
