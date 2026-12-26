@@ -69,3 +69,9 @@
 @media screen and (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
  :is(.kpi,.scope-strip div):hover,:is(.kpi,.scope-strip div):focus-visible{transform:translateY(-6px);border-color:#d4af37;box-shadow:var(--shadow)}
 }
+
+/* Public CPD companion link: explicit navigation, no data or role exchange. */
+.exec-project-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;text-decoration:none;max-width:100%;text-align:center}
+.exec-project-link:focus-visible{outline:2px solid var(--exec-gold);outline-offset:3px}
+.login-story > .exec-project-link{margin-block-start:14px}
+@media print{.exec-project-link{display:none!important}}
